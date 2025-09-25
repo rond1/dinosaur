@@ -11,7 +11,6 @@ from dino import DinoSprite
 from ending import ArrowSprite, GameoverSprite
 from symbols import ScoreSprite, LettersSprite
 
-
 size = width, height = 600, 150
 speed = 9
 dino_max_height = 97
@@ -23,8 +22,8 @@ fpp = 4
 
 pygame.mixer.pre_init(44100, -16, 1, 512)
 pygame.init()
+pygame.display.set_caption('MIEM cheburashka')
 screen = pygame.display.set_mode(size)
-
 
 def load_image(name, colorkey=None):
     fullname = os.path.join('data', name)
@@ -33,14 +32,20 @@ def load_image(name, colorkey=None):
         sys.exit()
     image = pygame.image.load(fullname)
 
-    if colorkey is not None:
-        image = image.convert()
-    if colorkey == -1:
-        colorkey = image.get_at((0, 0))
-        image.set_colorkey(colorkey)
-    else:
-        image = image.convert_alpha()
+    # if colorkey is not None:
+    #     image = image.convert()
+    # if colorkey == -1:
+    #     colorkey = image.get_at((0, 0))
+    #     image.set_colorkey(colorkey)
+    # else:
+    #     image = image.convert_alpha()
+    image = image.convert()
+    colorkey = image.get_at((0, 0))
+    image.set_colorkey(colorkey)
+    image = image.convert_alpha()
     return image
+
+
 # функция загрузки изображения
 
 
@@ -142,7 +147,7 @@ while running:
     all_sprites.update()
     all_sprites.draw(screen)
     if (pygame.sprite.collide_mask(dino, barrier1) or pygame.sprite.collide_mask(dino, barrier2) or
-            pygame.sprite.collide_mask(dino, barrier3)) and dino.action:
+        pygame.sprite.collide_mask(dino, barrier3)) and dino.action:
         sound_hit.play()
         cloud1.action = False
         cloud2.action = False
@@ -160,7 +165,7 @@ while running:
         new_game = True
         ending_sprite1.reinit(all_sprites, sheet, 284, 70)
         ending_sprite2.reinit(all_sprites, sheet, 205, 30)
-        # манипуляции при столкновении
+        # манипуляции при столкновении      
     new_level = score // 100
     if new_level > level:
         level = new_level

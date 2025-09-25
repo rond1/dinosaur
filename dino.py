@@ -23,7 +23,7 @@ class DinoSprite(pygame.sprite.Sprite):
         if self.action:
             if self.jumping:
                 self.time += 1
-                self.image = self.sheet.subsurface(pygame.Rect(850, 4, 40, 42))
+                self.image = self.sheet.subsurface(pygame.Rect(893, 5, 40, 42))
                 self.rect.y = 97 - (self.v0 * self.time - (self.g * self.time ** 2) // 2)
                 if self.rect.y >= 97:
                     self.rect.y = 97
@@ -33,15 +33,15 @@ class DinoSprite(pygame.sprite.Sprite):
                 self.jumping = False
                 self.rect.y = 97
                 if self.position:
-                    self.image = self.sheet.subsurface(pygame.Rect(982, 4, 40, 42))
+                    self.image = self.sheet.subsurface(pygame.Rect(937, 5, 40, 42))
                     self.position = 0
                 else:
-                    self.image = self.sheet.subsurface(pygame.Rect(938, 4, 40, 42))
+                    self.image = self.sheet.subsurface(pygame.Rect(981, 5, 40, 42))
                     self.position = 1
                 # бег или изменение картинки без движения
             self.count += 1
         else:
-            self.image = self.sheet.subsurface(pygame.Rect(1026, 4, 40, 42))
+            self.image = self.sheet.subsurface(pygame.Rect(1025, 5, 40, 42))
             # столкновение
 
     def reinit(self, all_sprites, sheet, x, y, g, height):
